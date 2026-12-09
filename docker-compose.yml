@@ -1,0 +1,19 @@
+services:
+  linkedin-pipeline:
+    build: .
+    container_name: linkedin-pipeline
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+
+  topics-ui:
+    build: .
+    container_name: linkedin-topics-ui
+    restart: unless-stopped
+    command: python app.py
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
