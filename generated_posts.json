@@ -1,0 +1,29 @@
+[
+  {
+    "topic_id": 1,
+    "domain": "GIS",
+    "lang": "ar",
+    "full_post": "الفرق بين طلب توصيل بيوصل في معاد وطلب تاني بيضيع في الشارع، بيبدأ من دقة الـ Geocoding وتقسيم الـ Zones صح.\nلما بيانات العناوين تكون مبهمة، تكلفة التشغيل بتزيد ووقت التوصيل بيضيع في اللف.\n\nفي ناس كتير بتعتمد على الـ Reverse Geocoding الافتراضي من الـ APIs العامة، وده بيجيب إحداثيات تقريبية ممكن تبعد عن مكان العميل الفعلي عشرات الأمتار.\nالحل بيبدأ بتنظيف قاعدة بيانات العناوين (Data Cleaning)، واستخدام Custom Spatial Indexing لربط كل عنوان بـ Point دقيقة.\nتاني خطوة هي Zoning؛ بدل ما توزع الـ Orders عشوائيًا على السائقين، قسم المناطق بناءً على الكثافة المرورية، والـ Spatial Clusters، وطبيعة الطرق.\nالنتيجة المباشرة هي تقليل الـ Fuel Cost، وزيادة عدد الـ Deliveries لكل سائق في الشفت، والأهم: رضا العميل.\n\nإيه أكتر تحدي بيواجهكم في دقة العناوين أثناء الـ Routing وعمليات التوصيل؟\n\n#GIS #Geocoding #Logistics #SpatialAnalysis",
+    "visual_idea": "صورة توضيحية مقارنة بين نقطة Geocoding قديمة غير دقيقة في منتصف الشارع، ونقطة دقيقة على مدخل المبنى الفعلي مع خريطة تقسيم Zones.",
+    "published": true,
+    "linkedin_post_urn": "urn:li:share:7536066972191612928"
+  },
+  {
+    "topic_id": 2,
+    "domain": "GIS",
+    "lang": "en",
+    "full_post": "A simple spatial query on a table with 10 million polygons just took 12 seconds. Adding a GiST index dropped that execution time to 14 milliseconds.\n\nWithout an index, the database is forced to perform a sequential scan. It evaluates the bounding box of every single geometry against your filter condition, checking millions of rows one by one. A GiST (Generalized Search Tree) index organizes geometries into a balanced tree structure using bounding box hierarchies. Instead of checking every record, the query planner traverses the tree, instantly pruning massive branches that do not intersect your search area. The trade-off is write performance and storage overhead. Index updates add a small penalty on inserts and updates, and the index consumes disk space. But for read-heavy geospatial workloads, it is the single most impactful optimization you can implement.\n\nWhat is the largest dataset where you have relied on GiST indexing, and did you run into any maintenance bottlenecks with concurrent writes?\n\n#PostGIS #SpatialDatabases #GIS #PostgreSQL #BackendEngineering",
+    "visual_idea": "A side-by-side execution plan diagram comparing a Seq Scan taking 12s with an Index Scan taking 14ms.",
+    "image_path": null,
+    "published": true,
+    "linkedin_post_urn": "urn:li:share:7536074885928759296"
+  },
+  {
+    "topic_id": 2,
+    "domain": "GIS + Linux + Docker",
+    "lang": "en",
+    "full_post": "Deploying GeoServer and PostGIS in Docker works smoothly in dev, but production will crash your containers if you ignore host memory limits and volume permissions.\nHere is how to deploy a resilient, production-ready spatial stack on Ubuntu using Docker Compose.\n\n1. Data Persistence & File Permissions\nAlways mount PostGIS data and GeoServer data directories to dedicated host volumes. Set explicit UID/GID ownership on the host for the GeoServer data directory (usually 1000:1000 for Tomcat) to prevent silent startup permission failures.\n\n2. Memory Tuning & OOM Prevention\nGeoServer depends heavily on JVM heap allocation. Configure JAVA_OPTS (-Xms2g -Xmx4g) and explicitly set Docker container memory limits (e.g., mem_limit: 6g). Without strict container boundaries, heavy WMS rendering tasks will trigger the Linux Out-Of-Memory killer, taking down your database.\n\n3. Reverse Proxy & Header Rewriting\nPlace NGINX or Caddy in front of your containers for SSL termination. Crucially, pass the X-Forwarded-Proto, X-Forwarded-Host, and X-Forwarded-For headers to GeoServer so its OGC Capabilities documents generate correct HTTPS URLs instead of internal container IPs.\n\nHow do you handle JVM heap tuning and raster tile caching when scaling GeoServer instances under heavy spatial workloads?\n\n#GIS #Docker #PostGIS #GeoServer #DevOps",
+    "visual_idea": "A clean architecture diagram showing incoming HTTPS requests hitting an NGINX reverse proxy on Ubuntu, routing traffic to isolated Docker containers for GeoServer (with JVM memory badges) and PostGIS, both linked to persistent host storage volumes.",
+    "published": false
+  }
+]

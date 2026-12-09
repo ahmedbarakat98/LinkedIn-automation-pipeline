@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة مواضيع LinkedIn</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 160px 160px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-toggle {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-danger {
+      background: #991b1b;
+      color: #fecaca;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: right;
+      padding: 12px 10px;
+      border-bottom: 1px solid #334155;
+      vertical-align: top;
+    }
+    th {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pending {
+      background: #14532d;
+      color: #86efac;
+    }
+    .drafted {
+      background: #78350f;
+      color: #fde68a;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>إدارة مواضيع LinkedIn (`topics.json`)</h1>
+
+    <div class="card">
+      <form method="POST">
+        <div class="row">
+          <div>
+            <label for="domain">المجال (Domain)</label>
+            <input id="domain" name="domain" type="text" placeholder="مثال: GIS + Linux + Docker" required />
+          </div>
+          <div>
+            <label for="lang">اللغة</label>
+            <select id="lang" name="lang">
+              <option value="ar">العربية (ar)</option>
+              <option value="en">الإنجليزية (en)</option>
+            </select>
+          </div>
+          <div>
+            <label for="status">الحالة</label>
+            <select id="status" name="status">
+              <option value="pending">pending</option>
+              <option value="drafted">drafted</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="topic">نص الفكرة / الموضوع</label>
+          <textarea id="topic" name="topic" placeholder="اكتب فكرة البوست هنا..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">إضافة الموضوع</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>المجال</th>
+            <th>اللغة</th>
+            <th>الموضوع</th>
+            <th>الحالة</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in topics %}
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.domain }}</td>
+            <td>{{ item.lang }}</td>
+            <td>{{ item.topic }}</td>
+            <td>
+              <span class="badge {{ item.status }}">{{ item.status }}</span>
+            </td>
+            <td class="actions">
+              <form method="POST" action="{{ url_for('toggle_status', topic_id=item.id) }}">
+                <button type="submit" class="btn-toggle">تبديل الحالة</button>
+              </form>
+              <form method="POST" action="{{ url_for('delete_topic', topic_id=item.id) }}">
+                <button type="submit" class="btn-danger">حذف</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6">لا توجد مواضيع بعد.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

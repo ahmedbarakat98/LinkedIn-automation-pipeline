@@ -1,0 +1,161 @@
+[2026-12-08 16:19:20] === Daily LinkedIn Pipeline Started ===
+[2026-12-08 16:19:20] Starting generate_post.py...
+[2026-12-08 16:19:22] generate_post.py STDERR:
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\generate_post.py", line 10, in <module>
+    client = genai.Client()
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\google\genai\client.py", line 432, in __init__
+    self._api_client = self._get_api_client(
+                       ~~~~~~~~~~~~~~~~~~~~^
+        vertexai=resolved_vertexai,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        http_options=http_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\google\genai\client.py", line 488, in _get_api_client
+    return BaseApiClient(
+        vertexai=vertexai,
+    ...<4 lines>...
+        http_options=http_options,
+    )
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\google\genai\_api_client.py", line 1318, in __init__
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://aistudio.google.com/docs/api-key.
+[2026-12-08 16:19:22] ERROR: generate_post.py exited with code 1.
+[2026-12-08 16:19:22] === Pipeline Stopped: Generation Failed ===
+[2026-12-08 16:23:44] === Daily LinkedIn Pipeline Started ===
+[2026-12-08 16:23:44] Starting generate_post.py...
+[2026-12-08 16:24:04] generate_post.py STDOUT:
+Text model gemini-3.5-flash-lite (attempt 1) failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Text model gemini-3.5-flash-lite (attempt 2) failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Text model gemini-3-flash (attempt 1) failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+Text model gemini-3-flash (attempt 2) failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+Text model gemini-2.5-flash (attempt 1) failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+Text model gemini-2.5-flash (attempt 2) failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+[2026-12-08 16:24:04] generate_post.py STDERR:
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\generate_post.py", line 140, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\generate_post.py", line 104, in main
+    response = generate_post_with_fallback(prompt)
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\generate_post.py", line 88, in generate_post_with_fallback
+    raise RuntimeError(f"All text models failed. Last error: {last_error}")
+RuntimeError: All text models failed. Last error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+[2026-12-08 16:24:04] ERROR: generate_post.py exited with code 1.
+[2026-12-08 16:24:04] === Pipeline Stopped: Generation Failed ===
+[2026-12-08 16:28:50] === Daily LinkedIn Pipeline Started ===
+[2026-12-08 16:28:50] Starting generate_post.py...
+[2026-12-08 16:29:13] generate_post.py STDOUT:
+Text model gemini-3.5-flash-lite (attempt 1) failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Text model gemini-3.5-flash-lite (attempt 2) failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Text model gemini-3.5-flash-lite (attempt 3) failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Text generated using model: gemini-3.5-flash
+
+Generated Post:
+
+Deploying GeoServer and PostGIS in Docker works smoothly in dev, but production will crash your containers if you ignore host memory limits and volume permissions.
+Here is how to deploy a resilient, production-ready spatial stack on Ubuntu using Docker Compose.
+
+1. Data Persistence & File Permissions
+Always mount PostGIS data and GeoServer data directories to dedicated host volumes. Set explicit UID/GID ownership on the host for the GeoServer data directory (usually 1000:1000 for Tomcat) to prevent silent startup permission failures.
+
+2. Memory Tuning & OOM Prevention
+GeoServer depends heavily on JVM heap allocation. Configure JAVA_OPTS (-Xms2g -Xmx4g) and explicitly set Docker container memory limits (e.g., mem_limit: 6g). Without strict container boundaries, heavy WMS rendering tasks will trigger the Linux Out-Of-Memory killer, taking down your database.
+
+3. Reverse Proxy & Header Rewriting
+Place NGINX or Caddy in front of your containers for SSL termination. Crucially, pass the X-Forwarded-Proto, X-Forwarded-Host, and X-Forwarded-For headers to GeoServer so its OGC Capabilities documents generate correct HTTPS URLs instead of internal container IPs.
+
+How do you handle JVM heap tuning and raster tile caching when scaling GeoServer instances under heavy spatial workloads?
+
+#GIS #Docker #PostGIS #GeoServer #DevOps
+
+Visual Idea: A clean architecture diagram showing incoming HTTPS requests hitting an NGINX reverse proxy on Ubuntu, routing traffic to isolated Docker containers for GeoServer (with JVM memory badges) and PostGIS, both linked to persistent host storage volumes.
+[2026-12-08 16:29:13] Finished generate_post.py successfully.
+[2026-12-08 16:29:13] Starting publish_post.py...
+[2026-12-08 16:29:26] publish_post.py STDERR:
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.linkedin.com', port=443): Failed to resolve 'api.linkedin.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /rest/posts (Caused by NameResolutionError("HTTPSConnection(host='api.linkedin.com', port=443): Failed to resolve 'api.linkedin.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\publish_post.py", line 69, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\publish_post.py", line 60, in main
+    result = publish_to_linkedin(next_post["full_post"])
+  File "C:\Users\Ahmed Barakat\OneDrive\Desktop\Linkedin Pipline\publish_post.py", line 38, in publish_to_linkedin
+    response = requests.post(url, headers=headers, json=payload, timeout=30)
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\Ahmed Barakat\AppData\Local\Programs\Python\Python314\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.linkedin.com', port=443): Max retries exceeded with url: /rest/posts (Caused by NameResolutionError("HTTPSConnection(host='api.linkedin.com', port=443): Failed to resolve 'api.linkedin.com' ([Errno 11001] getaddrinfo failed)"))
+[2026-12-08 16:29:26] ERROR: publish_post.py exited with code 1.
+[2026-12-08 16:29:26] === Pipeline Stopped: Publishing Failed ===

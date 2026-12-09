@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "domain": "GIS",
+    "lang": "ar",
+    "topic": "إزاي تحسين دقة الـ Geocoding وتقسيم المناطق الجغرافية بيقلل تكلفة التشغيل والتأخير في التوصيل.",
+    "status": "drafted"
+  },
+  {
+    "id": 2,
+    "domain": "GIS + Linux + Docker",
+    "lang": "en",
+    "topic": "Deploying a production-ready PostGIS and GeoServer stack on Ubuntu using Docker Compose: volume persistence, memory tuning, and reverse proxy setup.",
+    "status": "drafted"
+  },
+  {
+    "id": 3,
+    "domain": "GIS + Full-Stack",
+    "lang": "ar",
+    "topic": "إزاي تربط PostgreSQL/PostGIS مع Backend API حديث وواجهة React/Next.js لعرض بيانات مكانية حية بدون تهنيج المتصفح.",
+    "status": "pending"
+  },
+  {
+    "id": 4,
+    "domain": "Future of GIS & AI",
+    "lang": "en",
+    "topic": "The future of GIS is no longer desktop-only: how GeoAI, Cloud-Native geospatial formats (COG, GeoParquet), and automated pipelines are reshaping spatial engineering.",
+    "status": "pending"
+  },
+  {
+    "id": 5,
+    "domain": "Linux + Docker + SysAdmin",
+    "lang": "ar",
+    "topic": "ليه تشغيل قواعد البيانات المكانية (PostGIS) جوه Docker في الإنتاج محتاج عناية خاصة بالـ Storage I/O والنسخ الاحتياطي الآلي على Linux.",
+    "status": "pending"
+  },
+  {
+    "id": 6,
+    "domain": "Full-Stack + GIS",
+    "lang": "en",
+    "topic": "Real-time fleet tracking architecture: combining WebSockets/SignalR, PostGIS spatial queries, and offline-first mobile sync.",
+    "status": "pending"
+  },
+  {
+    "id": 7,
+    "domain": "Future of GIS + Full-Stack",
+    "lang": "ar",
+    "topic": "مستقبل مهندس الـ GIS: ليه دمج البرمجة (Full-Stack) وإدارة السيرفرات (Linux & Docker) بقى هو الفارق الحقيقي في سوق العمل.",
+    "status": "pending"
+  },
+  {
+    "id": 8,
+    "domain": "GIS + Performance",
+    "lang": "en",
+    "topic": "Why spatial indexing (GiST) in PostGIS makes the difference between a 10-second query and a 15-millisecond query.",
+    "status": "pending"
+  },
+  {
+    "id": 9,
+    "domain": "Linux + Networking + Docker",
+    "lang": "ar",
+    "topic": "تأمين خدمات الـ GIS والـ APIs الداخلية على سيرفرات Linux باستخدام Nginx Reverse Proxy و Tunnels بدون فتح Ports عشوائية.",
+    "status": "pending"
+  },
+  {
+    "id": 10,
+    "domain": "GIS + Web Mapping",
+    "lang": "en",
+    "topic": "GeoJSON vs Vector Tiles (MVT): choosing the right spatial data delivery strategy for high-density interactive web maps.",
+    "status": "pending"
+  },
+  {
+    "id": 11,
+    "domain": "Full-Stack + Automation",
+    "lang": "ar",
+    "topic": "أتمتة معالجة البيانات والتقارير المتكررة بالبايثون على سيرفرات Linux: إزاي تحول شغل ساعات يوميًا لـ Pipeline يشتغل لوحده.",
+    "status": "pending"
+  },
+  {
+    "id": 12,
+    "domain": "Future of Spatial Infrastructure",
+    "lang": "en",
+    "topic": "From monolithic GIS servers to containerized microservices: how Docker and Linux orchestration simplify scaling spatial workloads.",
+    "status": "pending"
+  },
+  {
+    "id": 13,
+    "domain": "GIS + Full-Stack",
+    "lang": "ar",
+    "topic": "إمتى تنفذ العمليات المكانية والحسابية جوه PostGIS وإمتى تسيبها لطبقة الـ Backend أو مكتبات الـ Frontend زي Turf.js.",
+    "status": "pending"
+  },
+  {
+    "id": 14,
+    "domain": "IT SysAdmin + DevOps",
+    "lang": "en",
+    "topic": "Practical Linux server health-check and container monitoring habits that prevent midnight production outages.",
+    "status": "pending"
+  },
+  {
+    "id": 15,
+    "domain": "Future of GeoAI",
+    "lang": "ar",
+    "topic": "دور الذكاء الاصطناعي (GeoAI) في تحليل صور الأقمار الصناعية والتخطيط العمراني وإدارة المدن الذكية خلال السنين الجاية.",
+    "status": "pending"
+  },
+  {
+    "id": 16,
+    "domain": "GIS + Data Engineering",
+    "lang": "en",
+    "topic": "Common Coordinate Reference System (CRS) pitfalls when moving spatial data between QGIS, PostGIS, and web mapping libraries.",
+    "status": "pending"
+  },
+  {
+    "id": 17,
+    "domain": "Full-Stack + SysAdmin",
+    "lang": "ar",
+    "topic": "إزاي تبني بيئة Deployment نظيفة لمشاريعك على Ubuntu Server باستخدام Docker و CI/CD بدون تعقيد زيادة.",
+    "status": "pending"
+  },
+  {
+    "id": 18,
+    "domain": "Full-Stack + Architecture",
+    "lang": "en",
+    "topic": "Clean architecture vs over-engineering: keeping backend APIs maintainable as real-world business and spatial requirements evolve.",
+    "status": "pending"
+  }
+]
